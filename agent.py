@@ -63,6 +63,6 @@ def run_agent(user_input: str) -> str:
     )
     final = response.choices[0].message.content or ""
     history.append({"role": "assistant", "content": final})
-    call_tools(message.tool_calls)
+    call_tools(final.tool_calls)
 
     return final

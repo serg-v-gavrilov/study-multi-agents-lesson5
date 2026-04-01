@@ -16,7 +16,10 @@ def web_search(query: str) -> list[dict]:
         text = DDGS().text(query, max_results=Settings.max_search_results, backend=SEARCH_ENGINE)
         if text is None:
             return "web_search error: failed to fetch search result"
-        return text[:Settings.max_url_content_length]
+        for item in text:
+            if "body" in item:
+                item["body"] = item["body"][:Settings.max_url_content_length]
+        return text
     except Exception as e:
         return f"web_search error: {type(e).__name__}: {e}"
 
